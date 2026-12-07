@@ -77,6 +77,9 @@
 	{% if pages %}{% set prismPages = pages | split('-') %}<meta name="prism.startingPage" content="{{ prismPages[0] }}" /><meta name="prism.endingPage" content="{{ prismPages[1] }}" />{% endif %}
 	{% if doi %}<meta name="prism.doi" content="{{ doi }}" />{% endif %}
 {% endif %}
+{% if metadata.metasocial.fediverse %}
+<meta name="fediverse:creator" content="{{ metadata.metasocial.fediverse }}" />
+{% endif %}
 {% if metadata.metasocial.mastodon %}
 <meta name="fediverse:creator" content="{{ metadata.metasocial.mastodon }}" />
 {% endif %}
