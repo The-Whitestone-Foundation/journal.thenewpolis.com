@@ -4,18 +4,20 @@ layout: layouts/base.njk
 <article class="author-profile container my-5">
     <div class="row justify-content-center">
         <div class="col-lg-10">
-            <header class="author-header d-flex 
+            <header class="author-header h-card d-flex 
             align-items-center mb-5 pb-5 border-bottom">
                 <div class="author-avatar me-md-5 me-4">
                     {% set avatarUrl = image or "https://ui-avatars.com/api/?name=" ~ (name or title) | urlencode ~ "&background=000&color=fff&size=150" %}
                     <img src="{{ avatarUrl }}" alt="{{ name or title }}" 
-                         class="rounded-circle border border-4 border-white shadow-sm" 
+                         class="{% if image %}u-photo {% endif %}rounded-circle border border-4 border-white shadow-sm" 
                          width="150" height="150" style="object-fit: cover;">
                 </div>
                 <div class="author-info">
                     <h1 class="display-4 serif fw-bold mb-2 p-name">{{ name or title }}</h1>
+                    <a class="u-url u-uid" href="{{ page.url | htmlBaseUrl(metadata.url | htmlBaseUrl) }}" hidden></a>
+                    {%- if bio %}<span class="p-note" hidden>{{ bio | striptags }}</span>{% endif %}
                     {% if organization %}
-                        <p class="h5 serif italic text-secondary mb-3">{{ organization }}</p>
+                        <p class="p-org h5 serif italic text-secondary mb-3">{{ organization }}</p>
                     {% endif %}
                     
                     {% if social and social.length %}
@@ -49,19 +51,21 @@ layout: layouts/base.njk
                     {% set archiveItems = collections.all | byFolder('content/archives') %}
                     {% set hasAny = false %}
 
-                    <div class="author-articles e-content">
+                    <div class="author-articles">
                         {%- for p in archiveItems %}
                             {%- if p.data.authors -%}
                                 {%- set keys = p.data.authors | authorsToArray -%}
                                 {%- if akey in keys -%}
                                     {%- set hasAny = true -%}
-                                    <div class="article-item mb-4 pb-4 border-bottom-dashed">
-                                        <a href="{{ p.url }}" class="h5 serif text-dark text-decoration-none d-block mb-1 hover-underline fw-bold">
+                                    <div class="h-entry article-item mb-4 pb-4 border-bottom-dashed">
+                                        <a href="{{ p.url }}" class="p-name u-url h5 serif text-dark text-decoration-none d-block mb-1 hover-underline fw-bold">
                                             {{ p.data.title }}
                                         </a>
                                         <div class="small text-muted text-uppercase letter-spacing-1">
-                                            {{ p.date | readableDate }}
+                                            <time class="dt-published" datetime="{{ p.date | htmlDateString }}">{{ p.date | readableDate }}</time>
                                         </div>
+                                        <span hidden>{{ akey | authorsToHCards(collections.authors) | safe }}</span>
+                                        {%- if p.data.description %}<p class="p-summary" hidden>{{ p.data.description }}</p>{% endif %}
                                     </div>
                                 {%- endif -%}
                             {%- endif -%}

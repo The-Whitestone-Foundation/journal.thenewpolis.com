@@ -164,5 +164,27 @@ export default function(eleventyConfig) {
 
 		return names.join(", ");
 	});
+
+	// Like authorsToLinks, but each author becomes a `p-author h-card` (p-name, u-url; `full` adds u-photo and p-note from data)
+	eleventyConfig.addFilter("authorsToHCards", (value, authorsCollection, full) => {
+		const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+		const keys = Array.isArray(value) ? value : String(value || "").split(",").map(s => s.trim()).filter(Boolean);
+		const lookup = new Map();
+		(authorsCollection || []).forEach(a => {
+			const k = (a.data && (a.data.key || a.page?.fileSlug || a.fileSlug)) || (a.data && a.data.page && a.data.page.fileSlug);
+			if(k) lookup.set(String(k), a);
+		});
+		return keys.map(k => {
+			const key = String(k).trim();
+			const m = lookup.get(key);
+			if(!m) return `<span class="p-author h-card"><span class="p-name">${esc(key)}</span></span>`;
+			const d = m.data || {};
+			const name = esc(d.name || d.title || key);
+			let extra = "";
+			if(full && d.image) extra += `<img class="u-photo" src="${esc(d.image)}" alt="" hidden>`;
+			if(full && d.bio) extra += `<span class="p-note" hidden>${esc(String(d.bio).replace(/<[^>]*>/g, ""))}</span>`;
+			return `<span class="p-author h-card"><a class="p-name u-url" href="${esc(m.url)}">${name}</a>${extra}</span>`;
+		}).join(", ");
+	});
 	
 };

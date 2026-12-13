@@ -8,14 +8,23 @@
 <body>
   {% include "partials/header.njk" %}
   <heading-anchors>
-    <main class="h-entry" data-pagefind-body>
+    <main data-pagefind-body>
       {{ content | safe }}
     </main>
   </heading-anchors>
-  <p class="h-card visually-hidden mb-0">
-    <a class="p-name u-url" href="https://thewhitestonefoundation.org/">Whitestone Publications</a>
-    <span class="p-org">The Whitestone Foundation</span>
-  </p>
+  {%- if page.url == "/" %}
+  {%- set siteUrl = metadata.url | htmlBaseUrl %}
+  <div class="h-card visually-hidden mb-0">
+    <a class="p-name u-url u-uid" href="{{ page.url | htmlBaseUrl(siteUrl) }}">{{ metadata.title }}</a>
+    <img class="u-photo" src="{{ metadata.favicon | htmlBaseUrl(siteUrl) }}" alt="" hidden>
+    <span class="p-note">{{ metadata.description }}</span>
+    {%- for pub in metadata.footer.publications %}{% if pub.title == "The New Polis" %}
+    <a class="u-url" href="{{ pub.url }}">{{ pub.title }}</a>{% endif %}{% endfor %}
+    <span class="p-publisher h-card">
+      <a class="p-name u-url" href="{{ metadata.footer.url }}">The Whitestone Foundation</a>
+    </span>
+  </div>
+  {%- endif %}
 {% include "partials/footer.njk" %}
 <script src="/js/bs.js"></script>
   <script type="module" src="/js/heading-anchors.js"></script>

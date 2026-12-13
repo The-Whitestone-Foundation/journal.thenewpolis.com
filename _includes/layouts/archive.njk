@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 ---
-<article class="archive container my-5">
+<article class="archive container my-5 h-feed">
   <header class="archive-header pb-4 mb-5 border-bottom">
     <h1 class="display-4 serif fw-bold mb-3 p-name">{{ title or page.fileSlug | title }}</h1>
     
@@ -48,17 +48,19 @@ layout: layouts/base.njk
         <h2 class="serif fw-bold mb-4">In This Issue</h2>
         <div class="list-group list-group-flush">
           {%- for item in entries %}
-            <div class="list-group-item px-0 py-3 bg-transparent border-bottom-dashed">
+            <div class="list-group-item h-entry px-0 py-3 bg-transparent border-bottom-dashed">
               <div class="d-flex justify-content-between align-items-baseline">
                 <h4 class="h5 mb-1">
-                  <a href="{{ item.url }}" class="text-decoration-none text-dark hover-underline">{{ item.data.title }}</a>
+                  <a href="{{ item.url | htmlBaseUrl(metadata.url | htmlBaseUrl) }}" class="p-name u-url text-decoration-none text-dark hover-underline">{{ item.data.title }}</a>
                 </h4>
                 <span class="text-muted small">#{{ item.data.id }}</span>
               </div>
               
+              <time class="dt-published" datetime="{{ item.date | htmlDateString }}" hidden></time>
+              {%- if item.data.description %}<p class="p-summary" hidden>{{ item.data.description }}</p>{% endif %}
               {%- if item.data.authors %} 
-                <div class="small text-secondary mt-1 p-author h-card">
-                  <em>— {{ item.data.authors | authorsToLinks(collections.authors) | safe }}</em>
+                <div class="small text-secondary mt-1">
+                  <em>— {{ item.data.authors | authorsToHCards(collections.authors) | safe }}</em>
                 </div>
               {% endif -%}
             </div>

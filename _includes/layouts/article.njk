@@ -1,14 +1,18 @@
 ---
 layout: layouts/base.njk
 ---
-<article class="article container my-5">
+<article class="article container my-5 h-entry">
     
     <header class="article-header pb-4 mb-5 border-bottom">
         <h1 class="display-4 serif fw-bold mb-3 p-name">{{ title }}</h1>
+        <a class="u-url" href="{{ page.url | htmlBaseUrl(metadata.url | htmlBaseUrl) }}" hidden></a>
+        <time class="dt-published" datetime="{{ page.date | htmlDateString }}" hidden></time>
+        {%- if updated %}<time class="dt-updated" datetime="{{ updated | htmlDateString }}" hidden></time>{% endif %}
+        {%- for k in keywords %}<data class="p-category" value="{{ k }}" hidden></data>{% endfor %}
         
         {% if authors %}
-        <div class="article-authors h5 serif text-secondary mb-4 p-author h-card">
-            {{ authors | authorsToLinks(collections.authors) | safe }}
+        <div class="article-authors h5 serif text-secondary mb-4">
+            {{ authors | authorsToHCards(collections.authors, true) | safe }}
         </div>
         {% endif %}
 
@@ -22,7 +26,7 @@ layout: layouts/base.njk
         {% endif %}
 
         {% if description %}
-        <div class="article-description lead serif italic text-secondary border-start border-4 ps-4 mb-4">
+        <div class="article-description p-summary lead serif italic text-secondary border-start border-4 ps-4 mb-4">
             {{ description | markdownify | safe }}
         </div>
         {% endif %}

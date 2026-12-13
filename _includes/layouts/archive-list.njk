@@ -1,16 +1,16 @@
 ---
 layout: layouts/base.njk
 ---
-<main class="container my-5">
+<main class="container my-5 h-feed">
     <header class="mb-5 pb-3 border-bottom">
         <h1 class="display-5 serif fw-bold p-name">{{ title }}</h1>
         <p class="lead text-secondary">{{ description }}</p>
     </header>
 
-    <div class="row g-4 e-content">
+    <div class="row g-4">
         {% for issue in collections.archivesIndex | reverse %}
         <div class="col-md-6 col-lg-4">
-            <article class="archive-card h-100 shadow-sm border bg-white d-flex flex-column">
+            <article class="h-entry archive-card h-100 shadow-sm border bg-white d-flex flex-column">
                 
                 {% if issue.data.image %}
                 <div class="position-relative">
@@ -31,19 +31,20 @@ layout: layouts/base.njk
                     </div>
                     
                     <h3 class="h5 serif mb-3">
-                        <a href="{{ issue.url }}" class="text-decoration-none text-dark stretched-link">
+                        <a href="{{ issue.url }}" class="p-name u-url text-decoration-none text-dark stretched-link">
                             {{ issue.data.title or issue.url }}
                         </a>
                     </h3>
                     
                     {% if issue.data.description %}
-                    <p class="small text-secondary mb-2">
+                    <p class="p-summary small text-secondary mb-2">
                         {{ issue.data.description | truncate(110) }}
                     </p>
                     {% endif %}
                     {% if issue.data.authors %}
+                    <time class="dt-published" datetime="{{ issue.date | htmlDateString }}" hidden></time>
                     <div class="small text-muted italic">
-                        <em class="fst-normal">— {{ issue.data.authors | authorsToLinks(collections.authors) | safe }}</em>
+                        <em class="fst-normal">— {{ issue.data.authors | authorsToHCards(collections.authors) | safe }}</em>
                     </div>
                     {% endif %}
                 </div>
