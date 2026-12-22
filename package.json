@@ -39,7 +39,7 @@
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "cross-env": "^10.1.0",
     "luxon": "^3.7.2",
-    "markdown-it": "^15.1.0",
+    "markdown-it": "^15.1.1",
     "markdown-it-attrs": "^5.0.1",
     "prismjs": "^1.30.0",
     "zod": "^4.6.7",
