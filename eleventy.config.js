@@ -112,7 +112,7 @@ export default async function(eleventyConfig) {
     eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
 	eleventyConfig.addWatchTarget("public/img/**/*");
     eleventyConfig.on("eleventy.after", () => {
-        execSync(`npx pagefind --site _site --glob \"**/*.html\"`, {
+        execSync(`npx pagefind --site _site --glob \"**/*.html\" --force-language en`, {
             encoding: "utf-8",
         });
     });
