@@ -1,4 +1,5 @@
 [![Netlify Status](https://api.netlify.com/api/v1/badges/c5308d5c-0531-4d51-9f5b-81fd45f21dcd/deploy-status)](https://app.netlify.com/projects/newpolisjournal/deploys)
+[![Deploy to xmit](https://github.com/The-Whitestone-Foundation/journal.thenewpolis.com/actions/workflows/xmit-deploy.yml/badge.svg?branch=main)](https://github.com/The-Whitestone-Foundation/journal.thenewpolis.com/actions/workflows/xmit-deploy.yml)
 
 # Todo list
 0. make layout match <thenewpolis.xmit.dev> with the exception of adding the established date to the top left corner.
